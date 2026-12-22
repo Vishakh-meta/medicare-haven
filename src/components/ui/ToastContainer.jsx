@@ -16,7 +16,7 @@ export default function ToastContainer() {
   return (
     <div
       id="toast-container"
-      className="fixed top-4 right-4 z-[80] flex flex-col gap-2.5 w-full max-w-sm pointer-events-none px-4 sm:px-0"
+      className="fixed top-4 right-4 left-4 sm:left-auto z-[80] flex flex-col gap-2.5 sm:w-full sm:max-w-sm pointer-events-none"
       aria-live="polite"
     >
       {toasts.map((t) => {

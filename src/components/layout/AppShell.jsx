@@ -62,7 +62,7 @@ export default function AppShell({ children }) {
   };
 
   return (
-    <div className="min-h-dvh flex bg-[#f4f8f8]">
+    <div className="min-h-dvh w-full max-w-full overflow-x-clip flex bg-[#f4f8f8]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 xl:w-68 bg-white border-r border-[#dce8e7] sticky top-0 h-dvh shrink-0 no-print">
         <div className="px-5 py-5 border-b border-[#edf4f3]">

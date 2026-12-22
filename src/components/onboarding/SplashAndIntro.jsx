@@ -125,60 +125,65 @@ export default function SplashAndIntro({ onComplete }) {
   if (stage === 'splash') {
     return (
       <div
-        className="fixed inset-0 z-50 flex flex-col items-center justify-center text-center px-6 py-10 text-white overflow-y-auto cursor-pointer select-none"
+        className="fixed inset-0 z-50 overflow-hidden overscroll-none text-white select-none cursor-pointer"
         style={{
           background: 'linear-gradient(150deg, #0b7877 0%, #0e9594 42%, #1d6fb8 100%)',
+          touchAction: 'manipulation',
         }}
         onClick={() => setStage('intro')}
         role="button"
         tabIndex={0}
         aria-label="Click anywhere to continue to MediCare Haven introduction"
       >
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-[#2e9e62]/25 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col items-center max-w-lg animate-slide-up">
-          <SplashEmblem />
-          <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#c7f3ea]">
-            Welcome to
-          </span>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mt-2">
-            MediCare <span className="text-[#9fe8d8]">Haven</span>
-          </h1>
-          <p className="text-base sm:text-lg font-medium text-teal-50 mt-2.5">
-            Smart Medication Management System for Old-Age Homes
-          </p>
-          <p className="text-sm italic text-teal-100/90 mt-1.5">
-            “Caring Every Day, One Dose at a Time.”
-          </p>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setStage('intro');
-            }}
-            className="mt-9 inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-[#0b7877] font-bold text-sm shadow-xl hover:bg-[#eafaf5] active:scale-[0.98] transition-all cursor-pointer"
-          >
-            Tap to Start Tour
-            <ArrowRight className="w-4 h-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onComplete();
-            }}
-            className="mt-3 text-xs font-semibold text-white/80 hover:text-white underline-offset-4 hover:underline cursor-pointer"
-          >
-            Skip directly to Login
-          </button>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-white/10 blur-3xl" />
+          <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-[#2e9e62]/25 blur-3xl" />
         </div>
 
-        <p className="relative z-10 mt-10 text-xs text-teal-100/75">
-          Click anywhere on screen to continue · No auto timer
-        </p>
+        <div className="relative z-10 h-full w-full overflow-y-auto overflow-x-hidden overscroll-none flex flex-col items-center px-6 py-6 sm:py-8 text-center">
+          <div className="my-auto flex flex-col items-center max-w-lg w-full animate-slide-up">
+            <SplashEmblem />
+            <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#c7f3ea]">
+              Welcome to
+            </span>
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight mt-1.5">
+              MediCare <span className="text-[#9fe8d8]">Haven</span>
+            </h1>
+            <p className="text-sm sm:text-lg font-medium text-teal-50 mt-2">
+              Smart Medication Management System for Old-Age Homes
+            </p>
+            <p className="text-xs sm:text-sm italic text-teal-100/90 mt-1">
+              “Caring Every Day, One Dose at a Time.”
+            </p>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setStage('intro');
+              }}
+              className="mt-6 sm:mt-8 inline-flex items-center gap-2 px-8 py-3 rounded-full bg-white text-[#0b7877] font-bold text-sm shadow-xl hover:bg-[#eafaf5] active:scale-[0.98] transition-all cursor-pointer"
+            >
+              Tap to Start Tour
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onComplete();
+              }}
+              className="mt-2.5 text-xs font-semibold text-white/80 hover:text-white underline-offset-4 hover:underline cursor-pointer"
+            >
+              Skip directly to Login
+            </button>
+
+            <p className="mt-5 sm:mt-8 text-xs text-teal-100/75">
+              Click anywhere on screen to continue · No auto timer
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
@@ -188,98 +193,102 @@ export default function SplashAndIntro({ onComplete }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 sm:px-6 py-8 text-white overflow-y-auto"
+      className="fixed inset-0 z-50 overflow-hidden overscroll-none text-white"
       style={{
         background: 'linear-gradient(155deg, #0b7877 0%, #0e9594 40%, #1d6fb8 100%)',
       }}
       role="region"
       aria-label="MediCare Haven system introduction"
     >
-      <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-[#2e9e62]/20 blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-[#2e9e62]/20 blur-3xl" />
+      </div>
 
-      <div className="relative z-10 w-full max-w-xl flex flex-col items-center text-center animate-slide-up" key={slideIdx}>
-        <div className="w-full max-w-md aspect-[3/2] rounded-2xl overflow-hidden border-4 border-white/90 shadow-2xl mb-6 bg-white/20">
-          <img
-            src={slide.image}
-            alt={slide.alt}
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wider uppercase text-[#c7f3ea]">
-          <SlideIcon className="w-3.5 h-3.5" />
-          Slide {slideIdx + 1} of {INTRO_SLIDES.length} · {slide.kicker}
-        </span>
-
-        <h2 className="font-display font-extrabold text-2xl sm:text-3xl mt-3 tracking-tight">
-          {slide.title}
-        </h2>
-
-        <p className="text-sm sm:text-base text-teal-50/95 mt-2.5 max-w-lg leading-relaxed">
-          {slide.description}
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-2 mt-5">
-          {slide.points.map((pt) => (
-            <span
-              key={pt}
-              className="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold text-white"
-            >
-              {pt}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-7">
-          <button
-            type="button"
-            onClick={() => {
-              if (slideIdx > 0) setSlideIdx((i) => i - 1);
-              else setStage('splash');
-            }}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/15 border border-white/40 text-white font-semibold text-sm hover:bg-white/25 transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              if (slideIdx < INTRO_SLIDES.length - 1) setSlideIdx((i) => i + 1);
-              else onComplete();
-            }}
-            className="inline-flex items-center gap-1.5 px-7 py-2.5 rounded-full bg-white text-[#0b7877] font-bold text-sm shadow-lg hover:bg-[#eafaf5] active:scale-[0.98] transition-all cursor-pointer"
-          >
-            {slideIdx < INTRO_SLIDES.length - 1 ? 'Next Slide' : 'Continue to Login'}
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <button
-          type="button"
-          onClick={onComplete}
-          className="mt-3 text-xs font-semibold text-white/80 hover:text-white cursor-pointer"
-        >
-          Skip intro
-        </button>
-
-        {/* Manual slide dots */}
-        <div className="flex items-center gap-2 mt-6" role="tablist" aria-label="Intro slides">
-          {INTRO_SLIDES.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              role="tab"
-              aria-selected={i === slideIdx}
-              aria-label={`Go to slide ${i + 1}`}
-              onClick={() => setSlideIdx(i)}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                i === slideIdx ? 'w-7 bg-white' : 'w-2 bg-white/40 hover:bg-white/65'
-              }`}
+      <div className="relative z-10 h-full w-full overflow-y-auto overflow-x-hidden overscroll-none flex flex-col items-center px-4 sm:px-6 py-5 sm:py-6">
+        <div className="my-auto w-full max-w-xl flex flex-col items-center text-center animate-slide-up" key={slideIdx}>
+          <div className="w-full max-w-sm sm:max-w-md aspect-[3/2] max-h-[30dvh] sm:max-h-[34dvh] rounded-2xl overflow-hidden border-4 border-white/90 shadow-2xl mb-4 sm:mb-5 bg-white/20">
+            <img
+              src={slide.image}
+              alt={slide.alt}
+              className="w-full h-full object-cover"
             />
-          ))}
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#c7f3ea]">
+            <SlideIcon className="w-3.5 h-3.5" />
+            Slide {slideIdx + 1} of {INTRO_SLIDES.length} · {slide.kicker}
+          </span>
+
+          <h2 className="font-display font-extrabold text-xl sm:text-3xl mt-2.5 tracking-tight">
+            {slide.title}
+          </h2>
+
+          <p className="text-xs sm:text-base text-teal-50/95 mt-2 max-w-lg leading-relaxed">
+            {slide.description}
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mt-3.5 sm:mt-4">
+            {slide.points.map((pt) => (
+              <span
+                key={pt}
+                className="px-2.5 sm:px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] sm:text-xs font-semibold text-white"
+              >
+                {pt}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-5 sm:mt-6">
+            <button
+              type="button"
+              onClick={() => {
+                if (slideIdx > 0) setSlideIdx((i) => i - 1);
+                else setStage('splash');
+              }}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/15 border border-white/40 text-white font-semibold text-sm hover:bg-white/25 transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (slideIdx < INTRO_SLIDES.length - 1) setSlideIdx((i) => i + 1);
+                else onComplete();
+              }}
+              className="inline-flex items-center gap-1.5 px-7 py-2.5 rounded-full bg-white text-[#0b7877] font-bold text-sm shadow-lg hover:bg-[#eafaf5] active:scale-[0.98] transition-all cursor-pointer"
+            >
+              {slideIdx < INTRO_SLIDES.length - 1 ? 'Next Slide' : 'Continue to Login'}
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={onComplete}
+            className="mt-2.5 text-xs font-semibold text-white/80 hover:text-white cursor-pointer"
+          >
+            Skip intro
+          </button>
+
+          {/* Manual slide dots */}
+          <div className="flex items-center gap-2 mt-4" role="tablist" aria-label="Intro slides">
+            {INTRO_SLIDES.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={i === slideIdx}
+                aria-label={`Go to slide ${i + 1}`}
+                onClick={() => setSlideIdx(i)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  i === slideIdx ? 'w-7 bg-white' : 'w-2 bg-white/40 hover:bg-white/65'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>
