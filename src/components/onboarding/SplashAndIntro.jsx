@@ -125,10 +125,9 @@ export default function SplashAndIntro({ onComplete }) {
   if (stage === 'splash') {
     return (
       <div
-        className="fixed inset-0 z-50 overflow-hidden overscroll-none text-white select-none cursor-pointer"
+        className="fixed inset-0 z-50 overflow-hidden overscroll-x-none text-white select-none cursor-pointer"
         style={{
           background: 'linear-gradient(150deg, #0b7877 0%, #0e9594 42%, #1d6fb8 100%)',
-          touchAction: 'manipulation',
         }}
         onClick={() => setStage('intro')}
         role="button"

@@ -98,7 +98,7 @@ export default function LoginPage({ onReplayIntro }) {
   };
 
   return (
-    <div className="min-h-dvh w-full max-w-full overflow-x-hidden grid grid-cols-1 lg:grid-cols-12 bg-[#f4f8f8]">
+    <div className="min-h-dvh w-full max-w-full overflow-x-clip grid grid-cols-1 lg:grid-cols-12 bg-[#f4f8f8]">
       {/* Left Hero Panel */}
       <div
         className="hidden lg:flex lg:col-span-6 xl:col-span-5 flex-col justify-between p-10 xl:p-12 text-white relative overflow-hidden"
