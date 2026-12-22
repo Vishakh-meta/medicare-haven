@@ -17,6 +17,8 @@ import { ACCOUNTS } from '../../data/seedData';
 import { useApp } from '../../context/AppContext';
 import { BrandLogo } from '../ui/Logo';
 import Modal from '../ui/Modal';
+import FaceDetectionModal from '../modals/FaceDetectionModal';
+import FingerprintModal from '../modals/FingerprintModal';
 
 const ROLE_CARDS = [
   { role: 'Admin', email: 'admin@medicarehaven.in', icon: Shield },
@@ -76,18 +78,23 @@ export default function LoginPage({ onReplayIntro }) {
 
   const handleBiometricDemo = (kind) => {
     setBioModal(kind);
-    setTimeout(() => {
-      setBioModal(null);
-      const acc = ACCOUNTS['ananya@medicarehaven.in'];
-      const staffRec = data.staff.find((s) => s.email === 'ananya@medicarehaven.in');
-      login({
-        name: staffRec?.name || acc.name,
-        role: acc.role,
-        title: acc.title,
-        email: 'ananya@medicarehaven.in',
-        phone: staffRec?.phone || acc.phone,
-      });
-    }, 1500);
+  };
+
+  const handleBiometricAuthenticated = (targetEmail) => {
+    const cleanEmail = (targetEmail || 'ananya@medicarehaven.in').toLowerCase();
+    const acc = ACCOUNTS[cleanEmail] || ACCOUNTS['ananya@medicarehaven.in'];
+    const staffRec = data.staff.find((s) => s.email.toLowerCase() === cleanEmail);
+    if (staffRec && !staffRec.active) {
+      setError('The enrolled biometric account has been deactivated by the Administrator.');
+      return;
+    }
+    login({
+      name: staffRec?.name || acc.name,
+      role: acc.role,
+      title: acc.title,
+      email: cleanEmail,
+      phone: staffRec?.phone || acc.phone,
+    });
   };
 
   return (
@@ -263,29 +270,29 @@ export default function LoginPage({ onReplayIntro }) {
             </button>
           </form>
 
-          {/* Biometric Demo Login */}
+          {/* Real-Time Biometric Login */}
           <div className="mt-4 pt-4 border-t border-[#e8f0ef]">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6b828c] text-center mb-2.5">
-              Biometric Demo Login (Signs in as Caregiver)
+              Real-Time Biometric Login
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => handleBiometricDemo('face')}
-                className="flex flex-col items-center gap-1 py-2.5 px-3 rounded-xl border border-dashed border-[#0e9594] bg-[#f4fbfa] hover:bg-[#e6f5f4] text-[#17323b] transition-colors cursor-pointer"
+                className="flex flex-col items-center gap-1 py-2.5 px-3 rounded-xl border border-[#0e9594]/50 bg-[#f4fbfa] hover:bg-[#e6f5f4] text-[#17323b] transition-colors cursor-pointer"
               >
                 <ScanFace className="w-5 h-5 text-[#0e9594]" />
-                <span className="text-xs font-bold">Face Recognition</span>
-                <span className="text-[10px] font-medium text-[#526c76]">Demo only</span>
+                <span className="text-xs font-bold">Face Detection</span>
+                <span className="text-[10px] font-medium text-[#0b7877]">Live AI webcam</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleBiometricDemo('finger')}
-                className="flex flex-col items-center gap-1 py-2.5 px-3 rounded-xl border border-dashed border-[#0e9594] bg-[#f4fbfa] hover:bg-[#e6f5f4] text-[#17323b] transition-colors cursor-pointer"
+                className="flex flex-col items-center gap-1 py-2.5 px-3 rounded-xl border border-[#0e9594]/50 bg-[#f4fbfa] hover:bg-[#e6f5f4] text-[#17323b] transition-colors cursor-pointer"
               >
                 <Fingerprint className="w-5 h-5 text-[#0e9594]" />
                 <span className="text-xs font-bold">Fingerprint</span>
-                <span className="text-[10px] font-medium text-[#526c76]">Demo only</span>
+                <span className="text-[10px] font-medium text-[#0b7877]">WebAuthn / Sensor</span>
               </button>
             </div>
           </div>
@@ -321,32 +328,21 @@ export default function LoginPage({ onReplayIntro }) {
         </div>
       </div>
 
-      {/* Biometric Simulation Modal */}
-      <Modal
-        isOpen={Boolean(bioModal)}
+      {/* Real-Time AI Face Detection Modal */}
+      <FaceDetectionModal
+        isOpen={bioModal === 'face'}
         onClose={() => setBioModal(null)}
-        title={bioModal === 'face' ? 'Face Recognition (Demo)' : 'Fingerprint Scan (Demo)'}
-        size="sm"
-      >
-        <div className="flex flex-col items-center text-center py-4">
-          {bioModal === 'face' ? (
-            <div className="relative w-32 h-32 rounded-full border-4 border-[#0e9594] bg-[#e6f5f4] flex items-center justify-center overflow-hidden mb-4">
-              <ScanFace className="w-16 h-16 text-[#0e9594]" />
-              <div className="absolute left-0 right-0 h-10 bg-gradient-to-b from-transparent via-[#0e9594]/40 to-transparent animate-scan-sweep" />
-            </div>
-          ) : (
-            <div className="w-32 h-32 rounded-full border-4 border-[#0e9594] bg-[#e6f5f4] flex items-center justify-center mb-4">
-              <Fingerprint className="w-16 h-16 text-[#0e9594] animate-finger-pulse" />
-            </div>
-          )}
-          <p className="font-display font-semibold text-[#17323b]">
-            Verifying Caregiver Identity…
-          </p>
-          <p className="text-xs text-[#526c76] mt-1">
-            Demo simulation only — no biometric data is captured. Signing in as Ananya Desai.
-          </p>
-        </div>
-      </Modal>
+        initialAccountEmail={email || 'ananya@medicarehaven.in'}
+        onAuthenticated={handleBiometricAuthenticated}
+      />
+
+      {/* Real WebAuthn Fingerprint Modal */}
+      <FingerprintModal
+        isOpen={bioModal === 'finger'}
+        onClose={() => setBioModal(null)}
+        initialAccountEmail={email || 'ananya@medicarehaven.in'}
+        onAuthenticated={handleBiometricAuthenticated}
+      />
 
       {/* Forgot Password Modal */}
       <Modal

@@ -1,16 +1,22 @@
 import React, { useState } from 'react';
-import { RotateCcw, Save, ShieldCheck, Info, LogOut } from 'lucide-react';
+import { RotateCcw, Save, ShieldCheck, Info, LogOut, ScanFace, Fingerprint } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import Avatar from '../components/ui/Avatar';
 import Badge from '../components/ui/Badge';
 import ActionGuard from '../components/ui/ActionGuard';
 import ConfirmModal from '../components/ui/ConfirmModal';
+import FaceDetectionModal from '../components/modals/FaceDetectionModal';
+import FingerprintModal from '../components/modals/FingerprintModal';
+import { getEnrolledFace, getStoredPasskey } from '../utils/biometrics';
 
 export default function SettingsPage() {
-  const { user, updateProfile, resetDemoData, logout, permissions, data } = useApp();
+  const { user, updateProfile, resetDemoData, logout, permissions, data, showToast } = useApp();
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [bioModal, setBioModal] = useState(null);
+  const [enrolledFace, setEnrolledFace] = useState(() => getEnrolledFace());
+  const [storedPasskey, setStoredPasskey] = useState(() => getStoredPasskey());
 
   const handleSaveProfile = (e) => {
     e.preventDefault();
@@ -74,6 +80,72 @@ export default function SettingsPage() {
             </button>
           </div>
         </form>
+      </section>
+
+      {/* Biometric Security */}
+      <section className="bg-white rounded-2xl border border-[#dce8e7] p-6 card-shadow">
+        <div className="flex items-center gap-2 mb-1">
+          <Fingerprint className="w-5 h-5 text-[#0e9594]" />
+          <h3 className="font-display font-bold text-base text-[#17323b]">
+            Biometric Security (Face Detection &amp; Fingerprint)
+          </h3>
+        </div>
+        <p className="text-xs text-[#526c76] mb-4">
+          Enroll your face via live MediaPipe AI webcam or register your device’s real WebAuthn fingerprint/Windows Hello sensor for quick sign-in.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="p-4 rounded-xl bg-[#f7fbfb] border border-[#dce8e7] flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#17323b]">
+                  <ScanFace className="w-4 h-4 text-[#0e9594]" />
+                  Face Detection (AI)
+                </span>
+                <Badge variant={enrolledFace ? 'green' : 'slate'}>
+                  {enrolledFace ? 'Enrolled' : 'Not set'}
+                </Badge>
+              </div>
+              <p className="text-xs text-[#526c76] mt-1">
+                {enrolledFace
+                  ? `Linked to ${enrolledFace.name} (${enrolledFace.role}).`
+                  : 'Enroll your webcam landmark signature for instant verification.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setBioModal('face')}
+              className="px-3.5 py-2 rounded-xl bg-[#0e9594] hover:bg-[#0b7877] text-white text-xs font-semibold cursor-pointer"
+            >
+              {enrolledFace ? 'Manage / Re-enroll Face' : 'Enroll Face via Webcam'}
+            </button>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[#f7fbfb] border border-[#dce8e7] flex flex-col justify-between gap-3">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#17323b]">
+                  <Fingerprint className="w-4 h-4 text-[#1d6fb8]" />
+                  Fingerprint (WebAuthn)
+                </span>
+                <Badge variant={storedPasskey ? 'green' : 'slate'}>
+                  {storedPasskey ? 'Registered' : 'Not set'}
+                </Badge>
+              </div>
+              <p className="text-xs text-[#526c76] mt-1">
+                {storedPasskey
+                  ? `Linked to ${storedPasskey.name} (${storedPasskey.role}).`
+                  : 'Register Windows Hello, Touch ID, or mobile fingerprint sensor.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setBioModal('finger')}
+              className="px-3.5 py-2 rounded-xl bg-[#1d6fb8] hover:bg-[#155894] text-white text-xs font-semibold cursor-pointer"
+            >
+              {storedPasskey ? 'Manage Fingerprint' : 'Register Device Fingerprint'}
+            </button>
+          </div>
+        </div>
       </section>
 
       {/* Role Permissions Summary */}
@@ -160,9 +232,35 @@ export default function SettingsPage() {
           </div>
         </div>
         <p className="text-[11px] text-[#6b828c] mt-4">
-          All names, prescriptions, contacts and events in this demonstration are fictional. Built with React, Vite, Tailwind CSS, Recharts and Lucide Icons.
+          All names, prescriptions, contacts and events in this demonstration are fictional. Built with React, Vite, Tailwind CSS, Recharts, MediaPipe Vision AI, WebAuthn and Lucide Icons.
         </p>
       </section>
+
+      <FaceDetectionModal
+        isOpen={bioModal === 'face'}
+        onClose={() => {
+          setBioModal(null);
+          setEnrolledFace(getEnrolledFace());
+        }}
+        initialAccountEmail={user?.email || 'admin@medicarehaven.in'}
+        onAuthenticated={() => {
+          setEnrolledFace(getEnrolledFace());
+          showToast('Face verification succeeded!');
+        }}
+      />
+
+      <FingerprintModal
+        isOpen={bioModal === 'finger'}
+        onClose={() => {
+          setBioModal(null);
+          setStoredPasskey(getStoredPasskey());
+        }}
+        initialAccountEmail={user?.email || 'admin@medicarehaven.in'}
+        onAuthenticated={() => {
+          setStoredPasskey(getStoredPasskey());
+          showToast('Fingerprint verification succeeded!');
+        }}
+      />
 
       <ConfirmModal
         isOpen={confirmReset}
