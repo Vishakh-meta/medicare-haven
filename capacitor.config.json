@@ -1,0 +1,12 @@
+{
+  "appId": "in.medicarehaven.app",
+  "appName": "MediCare Haven",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0e9594"
+  }
+}
