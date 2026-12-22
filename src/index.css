@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0e9594;
+  --color-primary-dark: #0b7877;
+  --color-primary-light: #e6f5f4;
+  --color-secondary: #1d6fb8;
+  --color-secondary-dark: #155894;
+  --color-secondary-light: #e6f0fa;
+  --color-accent: #2e9e62;
+  --color-accent-light: #e3f4ea;
+  --color-surface: #ffffff;
+  --color-canvas: #f4f8f8;
+  --color-ink: #17323b;
+  --color-muted: #526c76;
+  --color-border: #dce8e7;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Poppins", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #f4f8f8;
+  color: #17323b;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom clean scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #edf3f3;
+}
+::-webkit-scrollbar-thumb {
+  background: #bfd1d0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9bb4b3;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splashRing {
+  0% { transform: scale(0.84); opacity: 0; }
+  35% { opacity: 0.7; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(-48px); }
+  50% { transform: translateY(96px); }
+  100% { transform: translateY(-48px); }
+}
+
+@keyframes fingerPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+.animate-splash-ring {
+  animation: splashRing 2.6s ease-out infinite;
+}
+
+.animate-heart-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.5s ease-in-out infinite;
+}
+
+.animate-finger-pulse {
+  animation: fingerPulse 1.3s ease-in-out infinite;
+}
+
+/* Soft SaaS card shadow */
+.card-shadow {
+  box-shadow: 0 2px 10px rgba(23, 50, 59, 0.04), 0 8px 24px rgba(14, 149, 148, 0.05);
+}
+
+.card-shadow-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(23, 50, 59, 0.07), 0 12px 28px rgba(14, 149, 148, 0.08);
+}
+
+/* Focus outline for accessibility */
+:focus-visible {
+  outline: 2px solid #0e9594;
+  outline-offset: 2px;
+}
+
+/* Print stylesheet for Reports PDF export */
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print,
+  #medibot-fab,
+  #medibot-panel,
+  #toast-container {
+    display: none !important;
+  }
+
+  body,
+  main,
+  .print-full {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+
+  .card-shadow {
+    box-shadow: none !important;
+    border: 1px solid #d1e0df !important;
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
